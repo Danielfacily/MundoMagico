@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundo Mágico Diversões — Catálogo de Brinquedos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --cream:#FFF6E9;
+      --cream-2:#FFEFD8;
+      --ink:#23145B;
+      --ink-soft:#5A4E8A;
+      --pink:#FF3D8E;
+      --pink-soft:#FFD3E3;
+      --yellow:#FFC93C;
+      --yellow-soft:#FFE9A8;
+      --teal:#19B6A7;
+      --teal-soft:#B6EEE6;
+      --lilac:#8B6FE0;
+      --lilac-soft:#DDD0FA;
+      --orange:#FF7A3D;
+      --orange-soft:#FFD7C2;
+      --line:rgba(35,20,91,.12);
+      --line-2:rgba(35,20,91,.22);
+      --shadow:0 18px 40px -18px rgba(35,20,91,.28);
+      --shadow-pop:0 26px 0 -14px rgba(35,20,91,.10), 0 36px 60px -30px rgba(35,20,91,.35);
+      --display:'Fredoka', system-ui, sans-serif;
+      --body:'Nunito', system-ui, sans-serif;
+      --mono:'JetBrains Mono', ui-monospace, monospace;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:var(--body);
+      background:var(--cream);
+      color:var(--ink);
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+      line-height:1.5;
+    }
+    /* dotted backdrop */
+    body::before{
+      content:"";
+      position:fixed;inset:0;z-index:-1;
+      background-image:radial-gradient(rgba(35,20,91,.07) 1.2px, transparent 1.4px);
+      background-size:22px 22px;
+      mask-image:radial-gradient(circle at 50% 30%, black 0%, transparent 75%);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1240px, calc(100% - 40px));margin:0 auto}
+
+    /* ============ TOPBAR ============ */
+    .topbar{
+      position:sticky;top:14px;z-index:50;
+      margin:14px auto 0;
+      width:min(1240px, calc(100% - 28px));
+    }
+    .topbar-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:10px 14px 10px 18px;
+      background:var(--ink);
+      color:var(--cream);
+      border-radius:999px;
+      box-shadow:var(--shadow);
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+    .brand-mark{
+      width:34px;height:34px;border-radius:50%;
+      background:var(--yellow);
+      display:grid;place-items:center;
+      color:var(--ink);font-weight:700;
+      box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);
+      position:relative;
+    }
+    .brand-mark::before{
+      content:"";position:absolute;inset:6px;border-radius:50%;
+      border:2px dashed rgba(35,20,91,.5);
+    }
+    .brand small{display:block;font-family:var(--body);font-size:.62rem;font-weight:700;letter-spacing:.18em;opacity:.6;margin-top:-2px}
+    .top-links{display:none;gap:24px;font-size:.85rem;font-weight:700;color:rgba(255,246,233,.7)}
+    .top-links a:hover{color:var(--yellow)}
+    .top-cta{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 18px;border-radius:999px;
+      background:var(--pink);color:#fff;
+      font-weight:800;font-size:.85rem;
+      box-shadow:0 6px 0 rgba(0,0,0,.15);
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .top-cta:hover{transform:translateY(-2px);box-shadow:0 8px 0 rgba(0,0,0,.15)}
+    .top-cta svg{width:14px;height:14px}
+    @media (min-width:900px){ .top-links{display:flex} }
+
+    /* ============ HERO ============ */
+    .hero{
+      position:relative;
+      padding:80px 0 60px;
+      overflow:hidden;
+    }
+    .hero-inner{
+      position:relative;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:50px;
+      align-items:center;
+    }
+    @media (max-width:900px){ .hero-inner{grid-template-columns:1fr;gap:30px} }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 16px;border-radius:999px;
+      background:#fff;border:1.5px solid var(--line-2);
+      font-family:var(--mono);
+      font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--ink);
+    }
+    .eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+    h1{
+      font-family:var(--display);
+      font-weight:600;
+      font-size:clamp(3rem, 7.4vw, 6.2rem);
+      line-height:.92;
+      letter-spacing:-.035em;
+      margin-top:22px;
+      color:var(--ink);
+    }
+    h1 .pink{color:var(--pink)}
+    h1 .yellow{
+      color:var(--ink);
+      background:var(--yellow);
+      padding:0 .18em 0 .22em;
+      border-radius:.22em;
+      display:inline-block;
+      transform:rotate(-2deg);
+    }
+    .lead{
+      margin-top:24px;max-width:520px;
+      font-size:1.08rem;color:var(--ink-soft);font-weight:500;
+      line-height:1.6;
+    }
+    .hero-cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:16px 24px;border-radius:999px;
+      font-family:var(--body);font-weight:800;font-size:.95rem;
+      border:0;cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    .btn-primary{
+      background:var(--pink);color:#fff;
+      box-shadow:0 8px 0 #cc2e70;
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 0 #cc2e70}
+    .btn-ghost{
+      background:transparent;color:var(--ink);
+      border:2px solid var(--ink);
+      padding:14px 22px;
+    }
+    .btn-ghost:hover{background:var(--ink);color:var(--cream)}
+
+    .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+    .chip{
+      padding:8px 14px;border-radius:999px;
+      background:#fff;border:1.5px solid var(--line);
+      font-size:.78rem;font-weight:700;color:var(--ink-soft);
+    }
+    .chip b{color:var(--pink)}
+
+    /* Hero artwork */
+    .hero-art{
+      position:relative;
+      aspect-ratio: 1 / 1.05;
+      max-width:520px;
+      margin-left:auto;
+    }
+    .blob{
+      position:absolute;inset:6% 8% 4% 6%;
+      background:var(--pink);
+      border-radius:48% 52% 60% 40% / 50% 60% 40% 50%;
+      box-shadow:inset 0 -20px 0 rgba(0,0,0,.08);
+    }
+    .blob-2{
+      position:absolute;left:-4%;bottom:-4%;width:46%;aspect-ratio:1;
+      background:var(--teal);
+      border-radius:60% 40% 55% 45% / 50% 50% 50% 50%;
+      box-shadow:inset 0 -16px 0 rgba(0,0,0,.10);
+    }
+    .blob-3{
+      position:absolute;right:-2%;top:6%;width:34%;aspect-ratio:1;
+      background:var(--yellow);
+      border-radius:55% 45% 40% 60% / 60% 50% 50% 40%;
+      box-shadow:inset 0 -14px 0 rgba(0,0,0,.10);
+    }
+    .hero-photo{
+      position:absolute;left:14%;top:10%;right:14%;bottom:14%;
+      background:var(--cream);
+      border-radius:36px;
+      border:3px dashed var(--ink);
+      display:grid;place-items:center;
+      gap:10px;text-align:center;
+      font-family:var(--mono);
+      font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+      color:var(--ink-soft);
+      padding:30px;
+      box-shadow:var(--shadow-pop);
+    }
+    .hero-photo b{display:block;font-family:var(--display);font-size:1.4rem;letter-spacing:-.02em;color:var(--ink);text-transform:none;margin-bottom:6px;font-weight:600}
+    .sticker{
+      position:absolute;
+      font-family:var(--display);font-weight:600;
+      padding:14px 18px;border-radius:18px;
+      background:#fff;
+      box-shadow:var(--shadow-pop);
+      display:flex;align-items:center;gap:10px;
+      font-size:.95rem;line-height:1;
+    }
+    .sticker .icon{
+      width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem;
+    }
+    .stk-1{top:-2%;left:-6%;transform:rotate(-6deg)}
+    .stk-1 .icon{background:var(--yellow-soft);color:var(--ink)}
+    .stk-2{bottom:8%;right:-8%;transform:rotate(5deg)}
+    .stk-2 .icon{background:var(--teal-soft);color:var(--ink)}
+    .stk-3{top:38%;right:-10%;transform:rotate(-3deg);font-size:.82rem;padding:10px 14px}
+    .stk-3 .icon{background:var(--lilac-soft);width:28px;height:28px;font-size:.95rem}
+
+    /* Floating decorative shapes */
+    .deco{position:absolute;pointer-events:none}
+    .deco.s1{top:8%;left:4%;width:14px;height:14px;background:var(--teal);border-radius:50%}
+    .deco.s2{top:30%;right:42%;width:22px;height:22px;background:var(--lilac);border-radius:8px;transform:rotate(20deg)}
+    .deco.s3{bottom:14%;left:38%;width:18px;height:18px;background:var(--orange);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+    .deco.s4{top:62%;left:2%;width:30px;height:30px;background:var(--yellow);border-radius:50%}
+
+    /* ============ SECTION ============ */
+    section{padding:90px 0;position:relative}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+    .section-head .left{max-width:680px}
+    h2{
+      font-family:var(--display);font-weight:600;
+      font-size:clamp(2.2rem, 4.6vw, 3.6rem);
+      line-height:.98;letter-spacing:-.03em;
+      margin-top:18px;
+    }
+    h2 .accent{background:var(--yellow);padding:0 .14em;border-radius:.18em;display:inline-block;transform:rotate(-1.5deg)}
+    h2 .accent-pink{background:var(--pink);color:#fff;padding:0 .14em;border-radius:.18em;display:inline-block}
+    .section-head p{margin-top:14px;color:var(--ink-soft);max-width:520px;font-size:1rem;line-height:1.65}
+
+    /* ============ PRODUCT GRID ============ */
+    .products{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:22px;
+    }
+    @media (max-width:1100px){.products{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:780px){.products{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:520px){.products{grid-template-columns:1fr}}
+
+    .card{
+      position:relative;
+      background:#fff;
+      border-radius:28px;
+      padding:18px 18px 20px;
+      border:1.5px solid var(--line);
+      transition:transform .2s ease, box-shadow .2s ease;
+      display:flex;flex-direction:column;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-pop)}
+    .card-photo{
+      aspect-ratio:1/1;
+      border-radius:20px;
+      display:grid;place-items:center;
+      color:var(--ink);
+      position:relative;
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+    .card-photo span{
+      font-family:var(--mono);
+      font-size:.62rem;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      opacity:.55;
+      text-align:center;
+      padding:0 18px;
+      line-height:1.5;
+    }
+    /* striped placeholder */
+    .card-photo::before{
+      content:"";position:absolute;inset:0;
+      background-image:repeating-linear-gradient(
+        45deg,
+        rgba(35,20,91,.045) 0 14px,
+        transparent 14px 28px
+      );
+    }
+    .ph-pink{background:var(--pink-soft)}
+    .ph-yellow{background:var(--yellow-soft)}
+    .ph-teal{background:var(--teal-soft)}
+    .ph-lilac{background:var(--lilac-soft)}
+    .ph-orange{background:var(--orange-soft)}
+    .ph-cream{background:var(--cream-2)}
+
+    .card-tag{
+      position:absolute;top:30px;left:30px;
+      padding:6px 12px;border-radius:999px;
+      background:#fff;
+      font-family:var(--mono);
+      font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+      font-weight:500;color:var(--ink);
+      box-shadow:0 4px 14px rgba(35,20,91,.12);
+      z-index:2;
+    }
+    .card-title{
+      font-family:var(--display);font-weight:600;
+      font-size:1.22rem;letter-spacing:-.015em;
+      line-height:1.1;
+    }
+    .card-sub{
+      margin-top:6px;color:var(--ink-soft);
+      font-size:.82rem;line-height:1.4;
+    }
+    .card-foot{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line);
+    }
+    .price-lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;display:block}
+    .price{font-family:var(--display);font-weight:600;font-size:1.45rem;letter-spacing:-.02em;color:var(--ink);line-height:1}
+    .price small{font-size:.7rem;font-weight:500;color:var(--ink-soft);margin-left:4px}
+    .pill{
+      padding:6px 12px;border-radius:999px;
+      background:var(--ink);color:var(--cream);
+      font-size:.7rem;font-weight:800;letter-spacing:.04em;
+    }
+    .pill.brinde{background:var(--pink);color:#fff}
+
+    /* ============ COMBOS ============ */
+    .combos-band{
+      background:var(--ink);color:var(--cream);
+      border-radius:48px;
+      padding:64px 50px;
+      position:relative;
+      overflow:hidden;
+    }
+    .combos-band::before{
+      content:"";position:absolute;inset:0;
+      background-image:radial-gradient(rgba(255,255,255,.06) 1.2px, transparent 1.4px);
+      background-size:24px 24px;
+      mask-image:radial-gradient(circle at 80% 20%, black 0%, transparent 80%);
+    }
+    .combos-band .eyebrow{background:rgba(255,255,255,.08);color:var(--cream);border-color:rgba(255,255,255,.15)}
+    .combos-band h2{color:var(--cream)}
+    .combos-band .section-head p{color:rgba(255,246,233,.65)}
+    .combos-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+      position:relative;z-index:1;
+    }
+    @media (max-width:980px){.combos-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.combos-grid{grid-template-columns:1fr}}
+    .combo{
+      background:var(--cream);color:var(--ink);
+      border-radius:28px;
+      padding:24px;
+      position:relative;
+      display:flex;flex-direction:column;gap:14px;
+      min-height:280px;
+    }
+    .combo-num{
+      position:absolute;top:18px;right:18px;
+      font-family:var(--display);font-weight:600;
+      font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--ink-soft);
+    }
+    .combo-num b{color:var(--pink);font-size:1.4em}
+    .combo-items{
+      display:flex;flex-direction:column;gap:6px;
+      flex:1;
+    }
+    .combo-item{
+      display:flex;align-items:center;gap:10px;
+      font-weight:700;font-size:.95rem;
+      color:var(--ink);
+    }
+    .combo-item::before{
+      content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--pink);
+    }
+    .combo-tag{
+      display:inline-flex;align-items:center;gap:6px;
+      align-self:flex-start;
+      padding:5px 10px;border-radius:999px;
+      background:var(--yellow);color:var(--ink);
+      font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+      font-weight:700;
+    }
+    .combo-price{
+      display:flex;align-items:baseline;gap:8px;
+      margin-top:auto;padding-top:16px;
+      border-top:1.5px dashed var(--line);
+    }
+    .combo-price .price{font-size:2rem}
+
+    .combo.featured{background:var(--pink);color:#fff}
+    .combo.featured .combo-num,.combo.featured .combo-item,.combo.featured .price{color:#fff}
+    .combo.featured .combo-num b{color:var(--yellow)}
+    .combo.featured .combo-item::before{background:var(--yellow)}
+    .combo.featured .combo-price{border-color:rgba(255,255,255,.25)}
+    .combo.featured .combo-tag{background:var(--yellow);color:var(--ink)}
+
+    /* ============ EXTRAS ============ */
+    .extras{
+      display:grid;grid-template-columns:1fr 1fr;gap:24px;
+    }
+    @media (max-width:780px){.extras{grid-template-columns:1fr}}
+    .extra{
+      background:#fff;
+      border:1.5px solid var(--line);
+      border-radius:32px;
+      padding:32px;
+      display:flex;gap:24px;align-items:flex-start;
+    }
+    .extra-icon{
+      flex:0 0 64px;height:64px;border-radius:20px;
+      display:grid;place-items:center;font-size:1.8rem;
+    }
+    .extra:nth-child(1) .extra-icon{background:var(--lilac-soft)}
+    .extra:nth-child(2) .extra-icon{background:var(--orange-soft)}
+    .extra h3{font-family:var(--display);font-weight:600;font-size:1.4rem;letter-spacing:-.02em;line-height:1.1;margin-bottom:6px}
+    .extra p{color:var(--ink-soft);font-size:.92rem;line-height:1.55;margin-bottom:18px}
+    .price-rows{display:flex;flex-direction:column;gap:8px}
+    .price-row{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 14px;border-radius:14px;background:var(--cream);
+      font-weight:700;font-size:.9rem;
+    }
+    .price-row .v{font-family:var(--display);font-weight:600;color:var(--pink);font-size:1.1rem}
+
+    /* ============ PAYMENT ============ */
+    .pay-band{
+      background:var(--yellow);
+      border-radius:48px;
+      padding:64px 50px;
+      position:relative;overflow:hidden;
+    }
+    .pay-band::before{
+      content:"";position:absolute;inset:0;
+      background-image:radial-gradient(rgba(35,20,91,.10) 1.2px, transparent 1.4px);
+      background-size:22px 22px;
+      mask-image:radial-gradient(circle at 20% 80%, black 0%, transparent 70%);
+    }
+    .pay-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+      position:relative;z-index:1;
+      margin-bottom:36px;
+    }
+    @media (max-width:780px){.pay-grid{grid-template-columns:repeat(2,1fr)}}
+    .pay{
+      background:var(--cream);
+      border-radius:22px;
+      padding:24px;
+      display:flex;flex-direction:column;gap:14px;
+      min-height:140px;
+    }
+    .pay-ico{
+      width:44px;height:44px;border-radius:14px;
+      background:var(--ink);color:var(--cream);
+      display:grid;place-items:center;
+    }
+    .pay-ico svg{width:22px;height:22px}
+    .pay b{font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:-.01em}
+    .pay span{font-size:.8rem;color:var(--ink-soft);line-height:1.4}
+
+    .pay-notes{
+      position:relative;z-index:1;
+      display:flex;gap:14px;flex-wrap:wrap;
+    }
+    .note{
+      flex:1;min-width:240px;
+      background:var(--ink);color:var(--cream);
+      border-radius:18px;padding:18px 22px;
+      display:flex;align-items:center;gap:14px;
+      font-size:.88rem;
+    }
+    .note b{color:var(--yellow);font-weight:800;display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px;font-family:var(--mono)}
+    .note .ico{flex:0 0 38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center}
+
+    /* ============ FINAL CTA ============ */
+    .final{
+      text-align:center;padding:120px 0;
+      position:relative;
+    }
+    .final h2{font-size:clamp(2.4rem, 5.5vw, 4.4rem);max-width:880px;margin:0 auto;margin-top:18px}
+    .final .lead{margin:24px auto 0}
+    .final-cta{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+    /* ============ FOOTER ============ */
+    footer{
+      background:var(--ink);color:rgba(255,246,233,.7);
+      padding:50px 0 40px;border-radius:48px 48px 0 0;
+      margin-top:-24px;
+    }
+    .foot-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+    .foot-inner .brand{color:var(--cream)}
+    .foot-inner .brand small{color:rgba(255,246,233,.6)}
+    .foot-cols{display:flex;gap:24px;font-size:.85rem}
+    .foot-cols a:hover{color:var(--yellow)}
+
+    /* fades */
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1)}
+    .reveal.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">★</span>
+        <span>Mundo Mágico Diversões<small>LOCAÇÃO DE BRINQUEDOS</small></span>
+      </a>
+      <nav class="top-links">
+        <a href="#brinquedos">Brinquedos</a>
+        <a href="#combos">Combos</a>
+        <a href="#extras">Extras</a>
+        <a href="#pagamento">Pagamento</a>
+      </nav>
+      <a class="top-cta" href="#orcamento">
+        Fazer orçamento
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="deco s1"></span>
+      <span class="deco s2"></span>
+      <span class="deco s3"></span>
+      <span class="deco s4"></span>
+      <div class="wrap hero-inner">
+        <div class="reveal">
+          <span class="eyebrow"><b></b>Catálogo 2026 · Festa garantida</span>
+          <h1>A festa do seu pequeno começa <span class="yellow">aqui.</span></h1>
+          <p class="lead">Locação de brinquedos infláveis, cama elástica, piscina de bolinha, mesa de air game, algodão doce e muito mais para deixar qualquer aniversário inesquecível.</p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#brinquedos">Ver brinquedos
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#combos">Combos promocionais</a>
+          </div>
+          <div class="hero-chips">
+            <span class="chip">🎈 <b>8</b> brinquedos</span>
+            <span class="chip">🎁 <b>6</b> combos</span>
+            <span class="chip">🚚 Entrega incluída*</span>
+            <span class="chip">💳 Aceita Pix e cartão</span>
+          </div>
+        </div>
+
+        <div class="hero-art reveal">
+          <div class="blob"></div>
+          <div class="blob-2"></div>
+          <div class="blob-3"></div>
+          <div class="hero-photo">
+            <b>Foto da festa</b>
+            FOTO PRINCIPAL<br/>DA EQUIPE<br/>OU DOS BRINQUEDOS
+          </div>
+          <div class="sticker stk-1"><span class="icon">🎉</span> Diversão sem fim</div>
+          <div class="sticker stk-2"><span class="icon">🏰</span> Castelinho + Piscina</div>
+          <div class="sticker stk-3"><span class="icon">⭐</span> Mais alugado</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="brinquedos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="left">
+            <span class="eyebrow"><b></b>Brinquedos individuais</span>
+            <h2>Escolha o brinquedo <span class="accent">favorito</span> da galera.</h2>
+          </div>
+          <p>Valores referentes à locação de uma diária. Alguns itens já vêm com brindes inclusos — economia certa pra sua festa.</p>
+        </div>
+
+        <div class="products reveal">
+
+          <article class="card">
+            <div class="card-photo ph-pink">
+              <span class="card-tag">01 · Inflável</span>
+              <span>FOTO<br/>CASTELINHO INFLÁVEL</span>
+            </div>
+            <h3 class="card-title">Castelinho Inflável</h3>
+            <p class="card-sub">Com monitor incluso durante toda a festa.</p>
+            <div class="card-foot">
+              <div>
+                <small class="price-lbl">Locação</small>
+                <span class="price">R$ 250<small>,00</small></span>
+              </div>
+              <span class="pill">Com monitor</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo ph-teal">
+              <span class="card-tag">02 · Inflável</span>
+              <span>FOTO<br/>TOBOGÃ INFLÁVEL</span>
+            </div>
+            <h3 class="card-title">Tobogã Inflável</h3>
+            <p class="card-sub">Escorregador gigante com muita altura e adrenalina.</p>
+            <div class="card-foot">
+              <div>
+                <small class="price-lbl">Locação</small>
+                <span class="price">R$ 260<small>,00</small></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo ph-yellow">
+              <span class="card-tag">03 · Pula-pula</span>
+              <span>FOTO<br/>CAMA ELÁSTICA</span>
+            </div>
+            <h3 class="card-title">Cama Elástica</h3>
+            <p class="card-sub">A queridinha da molecada — pulos garantidos.</p>
+            <div class="card-foot">
+              <div>
+                <small class="price-lbl">Locação</small>
+                <span class="price">R$ 200<small>,00</small></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo ph-lilac">
+              <span class="card-tag">04 · Diversão</span>
+              <span>FOTO<br/>PISCINA DE BOLINHA</span>
+            </div>
+            <h3 class="card-title">Piscina de Bolinha</h3>
+            <p class="card-sub">Já vem com escorregador de brinde — combo perfeito.</p>
+            <div class="card-foot">
+              <div>
+                <small class="price-lbl">Locação</small>
+                <span class="price">R$ 130<small>,00</small></span>
+              </div>
+              <span class="pill brinde">+ Escorregador</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo ph-orange">
+              <span class="card-tag">05 · Jogos</span>
+              <span>FOTO<br/>MESA DE AIR GAME</span>
+            </div>
+            <h3 class="card-title">Mesa de Air Game</h3>
+            <p class="card-sub">Desafio de hóquei de mesa pra todas as idades.</p>
+            <div class="card-foot">
+              <div>
+                <small class="price-lbl">Locação</small>
+                <span class="price">R$ 230<small>,00</small></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo ph-cream">
+              <span class="card-tag">06 · Diversão</span>
+              <span>FOTO<br/>TOMBO LEGAL</span>
+            </div>
+            <h3 class="card-title">Tombo Legal</h3>
+            <p class="card-sub">Aquele clássico que faz a criançada gargalhar sem parar.</p>
+            <div class="card-foot">
+              <div>
+                <small class="price-lbl">Locação</small>
+                <span class="price">R$ 150<small>,00</small></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo ph-pink">
+              <span class="card-tag">07 · Comidinha</span>
+              <span>FOTO<br/>BARRACA DE ALGODÃO DOCE</span>
+            </div>
+            <h3 class="card-title">Barraca de Algodão Doce</h3>
+            <p class="card-sub">Doce fofinho na hora — sucesso entre os pequenos.</p>
+            <div class="card-foot">
+              <div>
+                <small class="price-lbl">Locação</small>
+                <span class="price">R$ 200<small>,00</small></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-photo ph-teal">
+              <span class="card-tag">08 · Diversão</span>
+              <span>FOTO<br/>CAVALINHO</span>
+            </div>
+            <h3 class="card-title">Cavalinho</h3>
+            <p class="card-sub">Balanço suave, perfeito para os pequenos exploradores.</p>
+            <div class="card-foot">
+              <div>
+                <small class="price-lbl">Locação</small>
+                <span class="price">R$ 200<small>,00</small></span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COMBOS -->
+    <section id="combos">
+      <div class="wrap">
+        <div class="combos-band reveal">
+          <div class="section-head">
+            <div class="left">
+              <span class="eyebrow"><b></b>Combos promocionais</span>
+              <h2>Mais brinquedos, <span class="accent-pink">menos preço.</span></h2>
+            </div>
+            <p>Selecione um pacote pronto e economize. Quanto mais brinquedos, maior a festa — e maior o desconto.</p>
+          </div>
+
+          <div class="combos-grid">
+
+            <article class="combo">
+              <span class="combo-num"><b>01</b> · Combo</span>
+              <div class="combo-items">
+                <div class="combo-item">Castelinho Inflável</div>
+                <div class="combo-item">Piscina de Bolinha</div>
+              </div>
+              <div class="combo-price">
+                <span class="price">R$ 300<small>,00</small></span>
+              </div>
+            </article>
+
+            <article class="combo">
+              <span class="combo-num"><b>02</b> · Combo</span>
+              <div class="combo-items">
+                <div class="combo-item">Mesa de Air Game</div>
+                <div class="combo-item">Cama Elástica</div>
+              </div>
+              <div class="combo-price">
+                <span class="price">R$ 330<small>,00</small></span>
+              </div>
+            </article>
+
+            <article class="combo">
+              <span class="combo-num"><b>03</b> · Combo</span>
+              <div class="combo-items">
+                <div class="combo-item">Cama Elástica</div>
+                <div class="combo-item">Escorregador</div>
+                <div class="combo-item">Piscina de Bolinha</div>
+              </div>
+              <div class="combo-price">
+                <span class="price">R$ 250<small>,00</small></span>
+              </div>
+            </article>
+
+            <article class="combo">
+              <span class="combo-num"><b>04</b> · Combo</span>
+              <div class="combo-items">
+                <div class="combo-item">Cama Elástica + Escorregador</div>
+                <div class="combo-item">Piscina de Bolinha</div>
+                <div class="combo-item">Tombo Legal</div>
+              </div>
+              <div class="combo-price">
+                <span class="price">R$ 450<small>,00</small></span>
+              </div>
+            </article>
+
+            <article class="combo featured">
+              <span class="combo-tag">⭐ Mais completo</span>
+              <span class="combo-num"><b>05</b> · Combo</span>
+              <div class="combo-items">
+                <div class="combo-item">Cama Elástica</div>
+                <div class="combo-item">Piscina de Bolinha + Cavalinho</div>
+                <div class="combo-item">Algodão Doce</div>
+              </div>
+              <div class="combo-price">
+                <span class="price">R$ 470<small>,00</small></span>
+              </div>
+            </article>
+
+            <article class="combo">
+              <span class="combo-tag" style="background:var(--teal);color:#fff">Mesa & toalhas</span>
+              <span class="combo-num"><b>06</b> · Extra</span>
+              <div class="combo-items">
+                <div class="combo-item">Jogo de Mesa e Cadeiras</div>
+                <div class="combo-item">Toalhas vermelha e branca</div>
+              </div>
+              <div class="combo-price">
+                <span class="price" style="font-size:1.3rem">Consulte<br/><small style="font-size:.7rem">valores por unidade abaixo</small></span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRAS -->
+    <section id="extras">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="left">
+            <span class="eyebrow"><b></b>Itens avulsos</span>
+            <h2>Mesa, cadeiras e <span class="accent">toalhas</span> pra completar.</h2>
+          </div>
+          <p>Itens cobrados separadamente. Combine com qualquer combo ou brinquedo individual.</p>
+        </div>
+
+        <div class="extras reveal">
+
+          <div class="extra">
+            <div class="extra-icon">🪑</div>
+            <div style="flex:1">
+              <h3>Jogo de Mesa e Cadeiras</h3>
+              <p>Conjunto completo de mesa com cadeiras, pronto pra receber os convidados.</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <span>Por jogo</span>
+                  <span class="v">R$ 15,00</span>
+                </div>
+                <div class="price-row" style="background:var(--yellow-soft)">
+                  <span>Acima de 10 jogos</span>
+                  <span class="v">R$ 13,00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="extra">
+            <div class="extra-icon">🎀</div>
+            <div style="flex:1">
+              <h3>Aluguel de Toalhas</h3>
+              <p>Toalhas para as mesas — opções nas cores vermelha e branca.</p>
+              <div class="price-rows">
+                <div class="price-row">
+                  <span>Por unidade</span>
+                  <span class="v">R$ 7,00</span>
+                </div>
+                <div class="price-row" style="background:var(--pink-soft)">
+                  <span>Cores disponíveis</span>
+                  <span class="v" style="font-size:.9rem;color:var(--ink)">Vermelha · Branca</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGAMENTO -->
+    <section id="pagamento">
+      <div class="wrap">
+        <div class="pay-band reveal">
+          <div class="section-head">
+            <div class="left">
+              <span class="eyebrow"><b></b>Formas de pagamento</span>
+              <h2>Pagamento <span class="accent-pink">simples</span> no ato da entrega.</h2>
+            </div>
+            <p style="color:var(--ink)">Aceitamos as principais formas de pagamento. Escolha a que ficar melhor pra você.</p>
+          </div>
+
+          <div class="pay-grid">
+            <div class="pay">
+              <div class="pay-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <b>Débito</b>
+              <span>Cartão de débito direto na maquininha.</span>
+            </div>
+            <div class="pay">
+              <div class="pay-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20M6 14h4"/></svg>
+              </div>
+              <b>Crédito</b>
+              <span>Cobramos taxa da maquininha sobre o valor.</span>
+            </div>
+            <div class="pay">
+              <div class="pay-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4.5"/></svg>
+              </div>
+              <b>Dinheiro</b>
+              <span>Pagamento à vista, sem taxas adicionais.</span>
+            </div>
+            <div class="pay">
+              <div class="pay-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l4 4-4 4-4-4 4-4zM12 14l4 4-4 4-4-4 4-4zM2 12l4-4 4 4-4 4-4-4zM14 12l4-4 4 4-4 4-4-4z"/></svg>
+              </div>
+              <b>Pix</b>
+              <span>Transferência instantânea — sem taxa.</span>
+            </div>
+          </div>
+
+          <div class="pay-notes">
+            <div class="note">
+              <div class="ico">⚡</div>
+              <div>
+                <b>Cartão de crédito</b>
+                É cobrada a taxa da maquininha sobre o valor.
+              </div>
+            </div>
+            <div class="note">
+              <div class="ico">📦</div>
+              <div>
+                <b>No ato da entrega</b>
+                O pagamento deve ser realizado no momento da entrega.
+              </div>
+            </div>
+            <div class="note">
+              <div class="ico">🚚</div>
+              <div>
+                <b>Frete</b>
+                Sob consulta, de acordo com a região.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final" id="orcamento">
+      <div class="wrap reveal">
+        <span class="eyebrow"><b></b>Vamos combinar?</span>
+        <h2>Conte pra gente como vai ser a <span class="accent">festa</span> e a gente monta tudo.</h2>
+        <p class="lead" style="max-width:580px">Reserve a data, escolha os brinquedos e deixe a diversão por nossa conta. Quanto antes, melhor para garantir a disponibilidade.</p>
+        <div class="final-cta">
+          <a class="btn btn-primary" href="#">
+            Solicitar orçamento
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#brinquedos">Rever catálogo</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div class="brand">
+        <span class="brand-mark">★</span>
+        <span>Mundo Mágico Diversões<small>LOCAÇÃO DE BRINQUEDOS · 2026</small></span>
+      </div>
+      <div class="foot-cols">
+        <a href="#brinquedos">Brinquedos</a>
+        <a href="#combos">Combos</a>
+        <a href="#pagamento">Pagamento</a>
+        <a href="#orcamento">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
